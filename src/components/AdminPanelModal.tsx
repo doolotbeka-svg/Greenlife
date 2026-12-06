@@ -1260,8 +1260,8 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                       const cleanPhone = order.phone.replace(/[^0-9]/g, '');
                       const waLink = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
                         language === 'ky'
-                          ? `Саламатсызбы, ${order.customerName}! Сиздин #${order.id} буюртмаңыз Ош кампасынан кабыл алынды. Суммасы: ${formatPrice(order.totalRetail, currency)}. Жеткирүү убактысын тактап бериңиз.`
-                          : `Здравствуйте, ${order.customerName}! Ваш заказ #${order.id} со склада в г. Ош подтвержден на сумму ${formatPrice(order.totalRetail, currency)}.`
+                          ? `Саламатсызбы, ${order.customerName}! Сиздин #${order.id} буюртмаңыз Ош дүкөнүнөн кабыл алынды. Суммасы: ${formatPrice(order.totalRetail, currency)}. Жеткирүү убактысын тактап бериңиз.`
+                          : `Здравствуйте, ${order.customerName}! Ваш заказ #${order.id} из магазина в г. Ош подтвержден на сумму ${formatPrice(order.totalRetail, currency)}.`
                       )}`;
 
                       return (
@@ -1391,7 +1391,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
 
                     <div className="bg-[#FAFBF9] border border-[#DEE6DB] p-5 rounded-xl">
                       <span className="text-xs uppercase font-semibold text-[#667C6E]">
-                        {L('Кампадан таза пайда', 'Чистая прибыль со склада')}
+                        {L('Дүкөндөн таза пайда', 'Чистая прибыль магазина')}
                       </span>
                       <div className="flex items-baseline gap-2 mt-1">
                         <span className="text-2xl font-bold font-mono text-[#143427] tabular-nums">
@@ -1405,13 +1405,13 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
 
                     <div className="bg-[#FAFBF9] border border-[#DEE6DB] p-5 rounded-xl">
                       <span className="text-xs uppercase font-semibold text-[#667C6E]">
-                        {L('Кампада бар товарлар', 'Товаров в наличии')}
+                        {L('Дүкөндө бар товарлар', 'Товаров в наличии')}
                       </span>
                       <div className="text-2xl font-bold font-mono text-[#143427] mt-1 tabular-nums">
                         {language === 'ky' ? `${products.length} ичинен ${inStockCount}` : `${inStockCount} из ${products.length}`}
                       </div>
                       <p className="text-[11px] text-[#718779] mt-2">
-                        {L('Ош ш. кампасынан тез жөнөтүүгө даяр.', 'Готовы к быстрой отправке со склада в г. Ош.')}
+                        {L('Ош ш. дүкөнүнөн тез жөнөтүүгө даяр.', 'Готовы к быстрой отправке из магазина в г. Ош.')}
                       </p>
                     </div>
                   </div>
@@ -1799,7 +1799,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                     <div className="p-4 bg-[#EAF5EC] rounded-xl border border-[#C6E2CB] space-y-1">
                       <span className="text-[11px] text-[#2D6A4F] block font-semibold uppercase">{L('Таза пайда:', 'Чистая прибыль:')}</span>
                       <span className="text-xl font-bold font-mono text-[#1B4332] block">+{formatPrice(totalRealizedProfit, currency)}</span>
-                      <span className="text-[10px] text-[#2D6A4F]">{L('сатуучунун кампадан тапкан кирешеси', 'заработок продавца со склада')}</span>
+                      <span className="text-[10px] text-[#2D6A4F]">{L('сатуучунун дүкөндөн тапкан кирешеси', 'заработок магазина')}</span>
                     </div>
                   </div>
 

@@ -26,8 +26,8 @@ export const AIChatBot: React.FC<AIChatBotProps> = ({ language, sellerSettings }
         id: 'welcome',
         sender: 'bot',
         text: language === 'ky'
-          ? 'Саламатсызбы! Мен Greenleaf Osh эко-дүкөнүнүн жасалма интеллект жардамчысымын. Продукциялар, Ош шаарындагы кампа, баалар жана жеткирүү боюнча суроолоруңузга жооп берүүгө даярмын!'
-          : 'Здравствуйте! Я AI-консультант магазина Greenleaf в г. Ош. Готов помочь с выбором эко-продукции, рассказать о наличии на складе в Оше, ценах и условиях доставки!',
+          ? 'Саламатсызбы! Мен Greenleaf Osh эко-дүкөнүнүн жасалма интеллект жардамчысымын. Продукциялар, Ош шаарындагы дүкөн, баалар жана жеткирүү боюнча суроолоруңузга жооп берүүгө даярмын!'
+          : 'Здравствуйте! Я AI-консультант магазина Greenleaf в г. Ош. Готов помочь с выбором эко-продукции, рассказать о наличии в магазине в Оше, ценах и условиях доставки!',
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       },
     ];
@@ -106,8 +106,8 @@ export const AIChatBot: React.FC<AIChatBotProps> = ({ language, sellerSettings }
       console.error('Chat error:', err);
       // Fallback helpful offline reply
       const fallbackReply = language === 'ky'
-        ? `Биздин кампа Кыргызстан, Ош шаарында жайгашкан. Бардык Greenleaf продукциялары 100% түп нуска. Буюртмаңызды тез арада алуу үчүн биздин WhatsApp номерибизге жазсаңыз болот: ${sellerSettings.whatsappPhone}`
-        : `Наш склад находится в г. Ош (ул. Курманжан Датка). Вся продукция Greenleaf оригинальная с сертификатами. Для быстрого заказа можете написать менеджеру в WhatsApp: ${sellerSettings.whatsappPhone}`;
+        ? `Биздин дүкөн Кыргызстан, Ош шаарында жайгашкан. Бардык Greenleaf продукциялары 100% түп нуска. Буюртмаңызды тез арада алуу үчүн биздин WhatsApp номерибизге жазсаңыз болот: ${sellerSettings.whatsappPhone}`
+        : `Наш магазин находится в г. Ош (ул. Курманжан Датка). Вся продукция Greenleaf оригинальная с сертификатами. Для быстрого заказа можете написать менеджеру в WhatsApp: ${sellerSettings.whatsappPhone}`;
 
       setMessages((prev) => [
         ...prev,
@@ -165,7 +165,7 @@ export const AIChatBot: React.FC<AIChatBotProps> = ({ language, sellerSettings }
                 </h3>
                 <p className="text-[11px] text-[#A7D4B8] flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#25D366]" />
-                  <span>{language === 'ky' ? 'Ош кампасы боюнча онлайн' : 'Онлайн · Склад в г. Ош'}</span>
+                  <span>{language === 'ky' ? 'Ош дүкөнү боюнча онлайн' : 'Онлайн · Магазин в г. Ош'}</span>
                 </p>
               </div>
             </div>

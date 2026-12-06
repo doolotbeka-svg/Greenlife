@@ -93,7 +93,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       email,
       city,
       address: deliveryMethod === 'pickup' 
-        ? (language === 'ky' ? `Ош ш. кампадан алып кетүү (${sellerSettings.sellerAddress || 'Кыргызстан, Ош ш.'})` : `Самовывоз со склада в г. Ош (${sellerSettings.sellerAddress || 'г. Ош'})`)
+        ? (language === 'ky' ? `Ош ш. дүкөндөн алып кетүү (${sellerSettings.sellerAddress || 'Кыргызстан, Ош ш.'})` : `Самовывоз из магазина в г. Ош (${sellerSettings.sellerAddress || 'г. Ош'})`)
         : address,
       deliveryMethod,
       paymentMethod: payOnline && onlinePaymentAvailable ? 'online' : 'card_on_delivery',
@@ -125,8 +125,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const waConfirmUrl = confirmedOrder && cleanSellerPhone
     ? `https://wa.me/${cleanSellerPhone}?text=${encodeURIComponent(
         language === 'ky'
-          ? `Саламатсызбы! Мен Ош кампаңыздан #${confirmedOrder.id} буюртмасын тариздедим.\nАты-жөнү: ${confirmedOrder.customerName}\nТел: ${confirmedOrder.phone}\nДареги: ${confirmedOrder.city}, ${confirmedOrder.address}\nСуммасы: ${formatPrice(confirmedOrder.totalRetail, currency)}.\nТоварлар:\n${confirmedOrder.items.map((i) => `- ${i.product.name} (${i.quantity} даана)`).join('\n')}`
-          : `Здравствуйте! Заказ #${confirmedOrder.id} со склада в г. Ош.\nИмя: ${confirmedOrder.customerName}\nТел: ${confirmedOrder.phone}\nАдрес: ${confirmedOrder.city}, ${confirmedOrder.address}\nСумма: ${formatPrice(confirmedOrder.totalRetail, currency)}.\nТовары:\n${confirmedOrder.items.map((i) => `- ${i.product.name} (${i.quantity} шт)`).join('\n')}`
+          ? `Саламатсызбы! Мен Ош дүкөнүңүздөн #${confirmedOrder.id} буюртмасын тариздедим.\nАты-жөнү: ${confirmedOrder.customerName}\nТел: ${confirmedOrder.phone}\nДареги: ${confirmedOrder.city}, ${confirmedOrder.address}\nСуммасы: ${formatPrice(confirmedOrder.totalRetail, currency)}.\nТоварлар:\n${confirmedOrder.items.map((i) => `- ${i.product.name} (${i.quantity} даана)`).join('\n')}`
+          : `Здравствуйте! Заказ #${confirmedOrder.id} из магазина в г. Ош.\nИмя: ${confirmedOrder.customerName}\nТел: ${confirmedOrder.phone}\nАдрес: ${confirmedOrder.city}, ${confirmedOrder.address}\nСумма: ${formatPrice(confirmedOrder.totalRetail, currency)}.\nТовары:\n${confirmedOrder.items.map((i) => `- ${i.product.name} (${i.quantity} шт)`).join('\n')}`
       )}`
     : '';
 

@@ -35,10 +35,10 @@ export const StoreLocationMap: React.FC<StoreLocationMapProps> = ({ sellerSettin
           <div>
             <div className="flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold text-[#2D6A4F] mb-1">
               <MapPin className="w-3.5 h-3.5" />
-              <span>{language === 'ky' ? 'Кампанын жайгашкан жери' : 'Расположение склада'}</span>
+              <span>{language === 'ky' ? 'Дүкөндүн жайгашкан жери' : 'Расположение магазина'}</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#143427]">
-              {language === 'ky' ? 'Ош шаарындагы кампабыз картада' : 'Наш склад и пункт выдачи в г. Ош'}
+              {language === 'ky' ? 'Ош шаарындагы дүкөнүбүз картада' : 'Наш магазин и пункт выдачи в г. Ош'}
             </h2>
           </div>
 
@@ -153,7 +153,7 @@ export const StoreLocationMap: React.FC<StoreLocationMapProps> = ({ sellerSettin
             {/* Quick Badge overlay */}
             <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-xs px-3 py-1.5 rounded-lg border border-[#D5DFD1] text-[11px] font-medium text-[#2D6A4F] shadow-xs flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>{language === 'ky' ? 'Кампа Ош борборунда' : 'Склад в центре г. Ош'}</span>
+              <span>{language === 'ky' ? 'Дүкөн Ош борборунда' : 'Магазин в центре г. Ош'}</span>
             </div>
           </div>
 
@@ -162,7 +162,7 @@ export const StoreLocationMap: React.FC<StoreLocationMapProps> = ({ sellerSettin
             <div className="space-y-4">
               <div className="border-b border-[#E7EFE4] pb-4">
                 <span className="text-[11px] uppercase tracking-wider font-semibold text-[#2D6A4F]">
-                  {language === 'ky' ? 'Байланыш жана дарек' : 'Адрес и контакты склада'}
+                  {language === 'ky' ? 'Байланыш жана дарек' : 'Адрес и контакты магазина'}
                 </span>
                 <h3 className="font-serif text-lg font-bold text-[#143427] mt-1">
                   {sellerSettings.storeName || 'Greenleaf Osh'}
@@ -206,8 +206,8 @@ export const StoreLocationMap: React.FC<StoreLocationMapProps> = ({ sellerSettin
                     </span>
                     <span className="text-[11px]">
                       {language === 'ky'
-                        ? '• Кампадан өзүңүз алып кетүү: Акысыз\n• Ош шаары: курьер 150 сом (3000 сомдон бекер)\n• Кыргызстан боюнча: 1-2 күн'
-                        : '• Самовывоз со склада: Бесплатно\n• Курьер по г. Ош: 150 сом (от 3000 сом бесплатно)\n• Доставка по Кыргызстану: 1-2 дня'}
+                        ? '• Дүкөндөн өзүңүз алып кетүү: Акысыз\n• Ош шаары: курьер 150 сом (3000 сомдон бекер)\n• Кыргызстан боюнча: 1-2 күн'
+                        : '• Самовывоз из магазина: Бесплатно\n• Курьер по г. Ош: 150 сом (от 3000 сом бесплатно)\n• Доставка по Кыргызстану: 1-2 дня'}
                     </span>
                   </div>
                 </div>

@@ -82,8 +82,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   }).join('\n');
 
   const waOrderText = language === 'ky'
-    ? `Саламатсызбы! Ош кампаңыздан заказ берейин дедим эле:\n\n${itemsText}\n\nЖалпы сумма: ${formatPrice(currentSubtotal, currency)}. Жеткирүү шартын тактап бериңизчи.`
-    : `Здравствуйте! Заказ с вашего склада в г. Ош:\n\n${itemsText}\n\nИтого: ${formatPrice(currentSubtotal, currency)}. Уточните условия доставки.`;
+    ? `Саламатсызбы! Ош дүкөнүңүздөн заказ берейин дедим эле:\n\n${itemsText}\n\nЖалпы сумма: ${formatPrice(currentSubtotal, currency)}. Жеткирүү шартын тактап бериңизчи.`
+    : `Здравствуйте! Заказ из вашего магазина в г. Ош:\n\n${itemsText}\n\nИтого: ${formatPrice(currentSubtotal, currency)}. Уточните условия доставки.`;
 
   const waUrl = cleanPhone ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(waOrderText)}` : '';
 

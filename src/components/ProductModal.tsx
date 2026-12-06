@@ -46,8 +46,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
   const waOrderUrl = cleanPhone
     ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
         language === 'ky'
-          ? `Саламатсызбы! Ош кампасынан заказ берейин дедим эле: "${productName}" (${quantity} даана) суммасы: ${formatPrice(totalPrice, currency)}.`
-          : `Здравствуйте! Заказ со склада в г. Ош: "${productName}" (${quantity} шт.) на сумму ${formatPrice(totalPrice, currency)}.`
+          ? `Саламатсызбы! Ош дүкөнүнөн заказ берейин дедим эле: "${productName}" (${quantity} даана) суммасы: ${formatPrice(totalPrice, currency)}.`
+          : `Здравствуйте! Заказ в магазине в г. Ош: "${productName}" (${quantity} шт.) на сумму ${formatPrice(totalPrice, currency)}.`
       )}`
     : '';
 

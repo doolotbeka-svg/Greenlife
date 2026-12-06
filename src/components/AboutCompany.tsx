@@ -17,7 +17,7 @@ export const AboutCompany: React.FC<AboutCompanyProps> = ({ sellerSettings, lang
     ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
         language === 'ky'
           ? 'Саламатсызбы! Ош шаарында Greenleaf эко-товарларын заводдон 50% арзан клубдук баада алуу боюнча маалымат алгым келет.'
-          : 'Здравствуйте! Расскажите, как покупать продукцию Greenleaf со скидкой 50% со склада в г. Ош.'
+          : 'Здравствуйте! Расскажите, как покупать продукцию Greenleaf со скидкой 50% в магазине в г. Ош.'
       )}`
     : '#';
 
