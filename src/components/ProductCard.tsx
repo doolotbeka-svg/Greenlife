@@ -33,8 +33,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const waQuickOrderUrl = cleanPhone
     ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
         language === 'ky'
-          ? `Саламатсызбы! Мен Ош кампасынан буюртма берейин дедим эле: "${productName}" (${formatPrice(product.retailPrice, currency)}).`
-          : `Здравствуйте! Хочу заказать со склада в г. Ош: "${productName}" по цене ${formatPrice(product.retailPrice, currency)}.`
+          ? `Саламатсызбы! Мен Ош дүкөнүнөн буюртма берейин дедим эле: "${productName}" (${formatPrice(product.retailPrice, currency)}).`
+          : `Здравствуйте! Хочу заказать в магазине в г. Ош: "${productName}" по цене ${formatPrice(product.retailPrice, currency)}.`
       )}`
     : '';
 

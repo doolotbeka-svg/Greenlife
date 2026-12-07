@@ -35,7 +35,7 @@ export const Hero: React.FC<HeroProps> = ({ sellerSettings, slides, heroTexts, l
     ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
         language === 'ky'
           ? 'Саламатсызбы! Ош шаарындагы Greenleaf эко-дүкөнүнөн буюртма берейин дедим эле.'
-          : 'Здравствуйте! Хочу оформить заказ продукции Greenleaf со склада в г. Ош.'
+          : 'Здравствуйте! Хочу оформить заказ продукции Greenleaf из магазина в г. Ош.'
       )}`
     : '#catalog';
 
@@ -75,7 +75,7 @@ export const Hero: React.FC<HeroProps> = ({ sellerSettings, slides, heroTexts, l
                 className="inline-flex items-center gap-1.5 px-4 py-3 bg-white text-[#1B4332] font-semibold text-xs sm:text-sm rounded-lg hover:bg-[#EEF5EC] transition-colors border border-[#CBD7C7] shadow-xs"
               >
                 <MapPin className="w-4 h-4 text-[#2D6A4F]" />
-                <span>{language === 'ky' ? 'Кампа картада (Ош)' : 'Склад на карте (Ош)'}</span>
+                <span>{language === 'ky' ? 'Дүкөн картада (Ош)' : 'Магазин на карте (Ош)'}</span>
               </a>
 
               {cleanPhone && (
@@ -194,7 +194,7 @@ export const Hero: React.FC<HeroProps> = ({ sellerSettings, slides, heroTexts, l
               <div className="text-[11px] text-[#2D6A4F] font-bold flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
                 <MapPin className="w-3.5 h-3.5" />
-                <span>{sellerSettings.sellerAddress || 'Кыргызстан, Ош шаары (Кампада бар)'}</span>
+                <span>{sellerSettings.sellerAddress || 'Кыргызстан, Ош шаары (Дүкөндө бар)'}</span>
               </div>
             </a>
           </div>
