@@ -24,3 +24,13 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </ErrorBoundary>
 );
+
+// Lets phones install the shop as an app (and the Google Play wrapper show an offline page).
+// Only in production builds, so the dev server is never cached.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // Installation is a nice-to-have; the site works without it
+    });
+  });
+}

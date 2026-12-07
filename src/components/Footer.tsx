@@ -114,6 +114,9 @@ export const Footer: React.FC<FooterProps> = ({ sellerSettings, language }) => {
           <p className="text-[11px]">
             {language === 'ky' ? 'Кыргызстан, Ош шаары. Бардык товарлар тастыкталган.' : 'Кыргызстан, г. Ош. Вся продукция сертифицирована.'}
           </p>
+          <a href={language === 'ky' ? '/privacy.html#ky' : '/privacy.html#ru'} className="text-[11px] underline underline-offset-2 hover:text-white">
+            {language === 'ky' ? 'Купуялык саясаты' : 'Политика конфиденциальности'}
+          </a>
         </div>
       </div>
     </footer>
