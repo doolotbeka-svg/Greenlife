@@ -1,4 +1,4 @@
-import type { SellerSettings, SiteContent } from '../types/store';
+import type { Product, SellerSettings, SiteContent } from '../types/store';
 import { INITIAL_PRODUCTS, IMAGES } from './products.js';
 
 export const DEFAULT_SELLER_SETTINGS: SellerSettings = {
@@ -48,13 +48,44 @@ export const DEFAULT_CONTENT: SiteContent = {
 };
 
 // Fills fields missing from older saved content so the app can rely on them
+// Product texts that shipped with an older "50%" offer. Shops that published
+// their catalog before the switch to the 35% offer still store these exact
+// strings, so they are swapped for the current wording when content loads.
+// Text the shop owner edited themselves never matches and is left alone.
+const LEGACY_PRODUCT_TEXT: Record<string, string> = {
+  'Хотите заказывать напрямую у завода со скидкой 50%? Поможем подключиться!':
+    'Хотите заказывать со скидкой 35%? Поможем подключиться!',
+  'Заводдон 50% арзандатуу менен түз алгыңыз келеби? Ош ш. жардам беребиз!':
+    '35% арзандатуу менен алгыңыз келеби? Ош ш. жардам беребиз!',
+  'Официальный регистрационный пакет Greenleaf. Мы регистрируем вас напрямую в корпорации как официального партнера. Вы получаете пожизненную оптовую цену со скидкой 50% на все товары, кэшбэк-ваучер на 88 000 сом и стартовый набор флагманской продукции.':
+    'Официальный регистрационный пакет Greenleaf. Мы регистрируем вас напрямую в корпорации как официального партнера. Вы получаете постоянную скидку 35% на все товары, кэшбэк-ваучер на 88 000 сом и стартовый набор флагманской продукции.',
+  'Greenleaf корпорациясынын расмий катталуу пакети. Сизди расмий өнөктөш катары каттайбыз. Өмүр бою 50% заводдук арзандатуу, 88 000 сомдук кэшбэк-ваучер жана флагмандык продукциялардын топтому берилет.':
+    'Greenleaf корпорациясынын расмий катталуу пакети. Сизди расмий өнөктөш катары каттайбыз. Бардык продукцияга туруктуу 35% арзандатуу, 88 000 сомдук кэшбэк-ваучер жана флагмандык продукциялардын топтому берилет.',
+  'Ортотомчуларсыз өмүр бою 50% арзан баа': 'Бардык продукцияга туруктуу 35% арзандатуу',
+};
+
+const upgradeText = (value: string | undefined) =>
+  value !== undefined && LEGACY_PRODUCT_TEXT[value] !== undefined ? LEGACY_PRODUCT_TEXT[value] : value;
+
+function upgradeLegacyProduct(product: Product): Product {
+  return {
+    ...product,
+    tagline: upgradeText(product.tagline) as string,
+    taglineKy: upgradeText(product.taglineKy),
+    description: upgradeText(product.description) as string,
+    descriptionKy: upgradeText(product.descriptionKy),
+    features: Array.isArray(product.features) ? product.features.map((f) => upgradeText(f) as string) : product.features,
+    featuresKy: Array.isArray(product.featuresKy) ? product.featuresKy.map((f) => upgradeText(f) as string) : product.featuresKy,
+  };
+}
+
 export function normalizeContent(raw: Partial<SiteContent> | null | undefined): SiteContent {
   const c = raw || {};
   const settings = { ...DEFAULT_SELLER_SETTINGS, ...(c.settings || {}) };
   delete settings.adminPin;
   return {
     settings,
-    products: Array.isArray(c.products) ? c.products : DEFAULT_CONTENT.products,
+    products: Array.isArray(c.products) ? c.products.map(upgradeLegacyProduct) : DEFAULT_CONTENT.products,
     slides: Array.isArray(c.slides) ? c.slides : DEFAULT_CONTENT.slides,
     promoCodes: Array.isArray(c.promoCodes) ? c.promoCodes : DEFAULT_CONTENT.promoCodes,
     announcement: { ...DEFAULT_CONTENT.announcement, ...(c.announcement || {}) },

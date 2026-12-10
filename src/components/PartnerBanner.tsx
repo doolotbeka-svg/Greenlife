@@ -28,7 +28,7 @@ export const PartnerBanner: React.FC<PartnerBannerProps> = ({
             <span className="font-semibold text-[#143427]">
               {isPartner
                 ? `Режим партнера Greenleaf активен`
-                : 'Покупайте со скидкой до 50% по клубной цене'}
+                : 'Покупайте со скидкой 35% по клубной цене'}
             </span>
             <span className="hidden sm:inline text-[#4A6354] ml-2">
               {isPartner
@@ -52,7 +52,7 @@ export const PartnerBanner: React.FC<PartnerBannerProps> = ({
             {isPartner ? (
               <>
                 <Check className="w-3.5 h-3.5 text-[#74C69D]" />
-                <span>Клубная цена (-50%)</span>
+                <span>Клубная цена (-35%)</span>
               </>
             ) : (
               <>
