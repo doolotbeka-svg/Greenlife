@@ -26,8 +26,8 @@ export const AIChatBot: React.FC<AIChatBotProps> = ({ language, sellerSettings }
         id: 'welcome',
         sender: 'bot',
         text: language === 'ky'
-          ? 'Саламатсызбы! Мен Greenleaf Osh эко-дүкөнүнүн жасалма интеллект жардамчысымын. Продукциялар, Ош шаарындагы дүкөн, баалар жана жеткирүү боюнча суроолоруңузга жооп берүүгө даярмын!'
-          : 'Здравствуйте! Я AI-консультант магазина Greenleaf в г. Ош. Готов помочь с выбором эко-продукции, рассказать о наличии в магазине в Оше, ценах и условиях доставки!',
+          ? 'Саламатсызбы! Мен Greenleaf Osh эко-дүкөнүнүн жасалма интеллект жардамчысымын. Продукциялар, Ош шаарындагы дүкөн, баалар жана дүкөндүн дареги боюнча суроолоруңузга жооп берүүгө даярмын!'
+          : 'Здравствуйте! Я AI-консультант магазина Greenleaf в г. Ош. Готов помочь с выбором эко-продукции, рассказать о наличии в магазине в Оше, ценах и о том, где нас найти!',
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       },
     ];
@@ -47,13 +47,13 @@ export const AIChatBot: React.FC<AIChatBotProps> = ({ language, sellerSettings }
     ? [
         'Кир жуугуч пластиналар кантип иштейт?',
         'Sealuxe сывороткасынын баасы канча?',
-        'Ош шаары боюнча жеткирүү кандай?',
+        'Дүкөн кайда жайгашкан?',
         '35% арзандатуу менен кантип алса болот?',
       ]
     : [
         'Как работают пластины для стирки Kardli?',
         'Сколько стоит сыворотка Sealuxe?',
-        'Какие условия доставки в г. Ош?',
+        'Где находится магазин?',
         'Как покупать со скидкой 35%?',
       ];
 
@@ -106,8 +106,8 @@ export const AIChatBot: React.FC<AIChatBotProps> = ({ language, sellerSettings }
       console.error('Chat error:', err);
       // Fallback helpful offline reply
       const fallbackReply = language === 'ky'
-        ? `Биздин дүкөн Кыргызстан, Ош шаарында жайгашкан. Бардык Greenleaf продукциялары 100% түп нуска. Буюртмаңызды тез арада алуу үчүн биздин WhatsApp номерибизге жазсаңыз болот: ${sellerSettings.whatsappPhone}`
-        : `Наш магазин находится в г. Ош (ул. Курманжан Датка). Вся продукция Greenleaf оригинальная с сертификатами. Для быстрого заказа можете написать менеджеру в WhatsApp: ${sellerSettings.whatsappPhone}`;
+        ? `Биздин дүкөн Ош шаарында: Самат соода борбору, Токсомбаева 1, 2-кабат. Бардык Greenleaf продукциялары 100% түп нуска. Буюртмаңызды тез арада алуу үчүн биздин WhatsApp номерибизге жазсаңыз болот: ${sellerSettings.whatsappPhone}`
+        : `Наш магазин находится в г. Ош: ТЦ Самат, Токсомбаева 1, 2 этаж. Вся продукция Greenleaf оригинальная с сертификатами. Для быстрого заказа можете написать менеджеру в WhatsApp: ${sellerSettings.whatsappPhone}`;
 
       setMessages((prev) => [
         ...prev,
@@ -137,7 +137,7 @@ export const AIChatBot: React.FC<AIChatBotProps> = ({ language, sellerSettings }
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 left-6 z-40 bg-[#1B4332] hover:bg-[#143427] text-white p-3.5 rounded-full shadow-2xl flex items-center gap-2.5 transition-all duration-300 hover:scale-105 border border-[#3E7056] group"
+          className="app-float fixed bottom-6 left-6 z-40 bg-[#1B4332] hover:bg-[#143427] text-white p-3.5 rounded-full shadow-2xl flex items-center gap-2.5 transition-all duration-300 hover:scale-105 border border-[#3E7056] group"
           aria-label={language === 'ky' ? 'ИИ Консультантты ачуу' : 'Открыть AI консультанта'}
         >
           <div className="relative">
@@ -152,7 +152,7 @@ export const AIChatBot: React.FC<AIChatBotProps> = ({ language, sellerSettings }
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-6 left-6 z-50 w-[92vw] max-w-[380px] sm:max-w-[420px] h-[520px] max-h-[85vh] bg-white rounded-2xl shadow-2xl border border-[#D5DFD1] flex flex-col overflow-hidden text-left animate-in slide-in-from-bottom-4 duration-300">
+        <div className="app-float fixed bottom-6 left-6 z-50 w-[92vw] max-w-[380px] sm:max-w-[420px] h-[520px] max-h-[85vh] bg-white rounded-2xl shadow-2xl border border-[#D5DFD1] flex flex-col overflow-hidden text-left animate-in slide-in-from-bottom-4 duration-300">
           {/* Header */}
           <div className="bg-[#1B4332] text-white p-4 flex items-center justify-between border-b border-[#2A5741]">
             <div className="flex items-center gap-2.5">

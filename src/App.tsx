@@ -19,6 +19,7 @@ import { OrdersModal } from './components/OrdersModal';
 import { AboutCompany } from './components/AboutCompany';
 import { StoreLocationMap } from './components/StoreLocationMap';
 import { AIChatBot } from './components/AIChatBot';
+import { AppBottomNav, detectAppMode } from './components/AppBottomNav';
 import { Footer } from './components/Footer';
 import { PaymentResultModal } from './components/PaymentResultModal';
 import { Check } from 'lucide-react';
@@ -104,6 +105,12 @@ export default function App() {
   // Modals & UI states
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  // Inside the Android app / installed PWA the site gets an app-style bottom menu
+  const [isAppMode] = useState(detectAppMode);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('app-mode', isAppMode);
+  }, [isAppMode]);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   // Admin panel lives on a hidden page: <site>/#admin
   const [isAdminPage, setIsAdminPage] = useState(() => window.location.hash === '#admin');
@@ -401,7 +408,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAF7] text-[#1E2922]">
+    <div className={`min-h-screen flex flex-col bg-[#FAFAF7] text-[#1E2922] ${isAppMode ? 'pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0' : ''}`}>
       {/* Google Maps Quota Warning Banner (if demo quota reached) */}
       {hasMapsQuotaWarning && (
         <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm flex items-center justify-center gap-2">
@@ -440,7 +447,7 @@ export default function App() {
 
       {/* Toast Feedback */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#163826] text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm animate-in fade-in slide-in-from-bottom-2 duration-200 border border-[#2D6A4F]">
+        <div className="app-float fixed bottom-6 right-6 z-50 bg-[#163826] text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm animate-in fade-in slide-in-from-bottom-2 duration-200 border border-[#2D6A4F]">
           <Check className="w-4 h-4 text-[#74C69D] shrink-0" />
           <span>{toastMessage}</span>
         </div>
@@ -530,6 +537,15 @@ export default function App() {
         sellerSettings={sellerSettings}
         language={language}
       />
+
+      {isAppMode && (
+        <AppBottomNav
+          language={language}
+          cartCount={totalCartCount}
+          whatsappPhone={sellerSettings.whatsappPhone}
+          onOpenCart={() => setIsCartOpen(true)}
+        />
+      )}
 
       {/* AI Assistant Chatbot */}
       <AIChatBot

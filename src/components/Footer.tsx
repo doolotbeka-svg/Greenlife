@@ -75,7 +75,7 @@ export const Footer: React.FC<FooterProps> = ({ sellerSettings, language }) => {
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-[#74C69D] shrink-0 mt-0.5" />
                 <span>
-                  {sellerSettings.sellerAddress || (language === 'ky' ? 'Кыргызстан, Ош шаары (Кыргызстан боюнча жеткирүү)' : 'Кыргызстан, г. Ош (доставка по всему Кыргызстану)')}
+                  {sellerSettings.sellerAddress || (language === 'ky' ? 'Ош ш., Токсомбаева 1, Самат соода борбору, 2-кабат' : 'г. Ош, Токсомбаева 1, ТЦ Самат, 2 этаж')}
                 </span>
               </div>
 

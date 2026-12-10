@@ -33,3 +33,19 @@
   background: #9fa99c;
 }
 
+
+/* Inside the app, floating buttons sit above the bottom menu */
+@media (max-width: 1023px) {
+  html.app-mode .app-float {
+    bottom: calc(5rem + env(safe-area-inset-bottom));
+    max-height: calc(100vh - 7rem);
+  }
+}
+html.app-mode {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Keep section titles clear of the sticky header when jumping to them */
+html {
+  scroll-padding-top: 5rem;
+}
