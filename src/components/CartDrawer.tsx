@@ -95,7 +95,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       />
 
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-white shadow-2xl flex flex-col justify-between border-l border-[#DFE6DC] text-left">
+        <div className="w-[calc(100vw-2.5rem)] max-w-md bg-white shadow-2xl flex flex-col justify-between border-l border-[#DFE6DC] text-left">
           {/* Header */}
           <div className="p-5 border-b border-[#E3E8DF] flex items-center justify-between">
             <div className="flex items-center gap-2">

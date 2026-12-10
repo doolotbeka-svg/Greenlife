@@ -777,24 +777,24 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                           className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 p-3.5 bg-[#FAFBF9] border border-[#DEE6DB] rounded-xl text-xs hover:border-[#CAD5C6] transition-colors"
                         >
                           {/* Image & Title */}
-                          <div className="flex items-center gap-3 min-w-0 flex-1">
+                          <div className="flex items-center gap-3 min-w-0 flex-1 w-full lg:w-auto">
                             <img
                               src={p.image}
                               alt={pName}
                               className="w-12 h-12 rounded-lg object-cover border border-[#D5E0D2] shrink-0"
                             />
-                            <div className="min-w-0">
-                              <div className="flex items-center gap-2">
-                                <span className="font-semibold text-[#143427] truncate">
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center gap-2 min-w-0">
+                                <span className="font-semibold text-[#143427] truncate min-w-0">
                                   {pName}
                                 </span>
                                 {p.bestseller && (
-                                  <span className="bg-[#1B4332] text-white text-[10px] px-1.5 py-0.2 rounded font-medium">
+                                  <span className="bg-[#1B4332] text-white text-[10px] px-1.5 py-0.5 rounded font-medium shrink-0">
                                     Хит
                                   </span>
                                 )}
                               </div>
-                              <div className="text-[11px] text-[#657C6E] flex items-center gap-2 mt-0.5">
+                              <div className="text-[11px] text-[#657C6E] flex flex-wrap items-center gap-x-2 mt-0.5">
                                 <span className="font-semibold text-[#2D6A4F]">{p.brand}</span>
                                 <span>·</span>
                                 <span>{p.volume}</span>

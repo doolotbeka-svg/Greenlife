@@ -139,12 +139,12 @@ export const Hero: React.FC<HeroProps> = ({ sellerSettings, slides, heroTexts, l
                     loading="eager"
                   />
                   {((ky ? current.titleKy : current.titleRu) || (ky ? current.subtitleKy : current.subtitleRu)) && (
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#143427]/75 via-transparent to-transparent flex items-end p-6">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#143427]/90 via-[#143427]/35 to-transparent flex items-end p-4 pb-7 sm:p-6 sm:pb-8">
                       <div className="text-white text-left">
-                        <p className="text-xs tracking-wider uppercase font-semibold text-[#B7E4C7]">
+                        <p className="text-[10px] sm:text-xs tracking-wider uppercase font-semibold text-[#D8F3DC] [text-shadow:0_1px_3px_rgba(0,0,0,0.6)]">
                           {ky ? current.subtitleKy : current.subtitleRu}
                         </p>
-                        <p className="font-serif text-lg sm:text-2xl font-bold mt-1 text-white">
+                        <p className="font-serif text-base sm:text-2xl font-bold mt-1 text-white leading-snug [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
                           {ky ? current.titleKy : current.titleRu}
                         </p>
                       </div>
