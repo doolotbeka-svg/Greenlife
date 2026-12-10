@@ -29,7 +29,7 @@ export class ErrorBoundary extends Component<Props, State> {
         <div className="min-h-screen bg-[#FAFAF7] flex items-center justify-center p-6 text-center">
           <div className="max-w-md bg-white p-8 rounded-2xl border border-[#DDE4DA] shadow-lg space-y-4">
             <h2 className="text-xl font-serif font-bold text-[#143427]">
-              Greenleaf Corporation Store
+              Greenleaf Osh
             </h2>
             <p className="text-xs text-[#5D7164]">
               Произошла непредвиденная ошибка при загрузке.

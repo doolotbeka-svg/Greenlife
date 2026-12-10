@@ -188,8 +188,8 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = language;
     document.title = language === 'ky'
-      ? 'Greenleaf Ош — Түп нуска эко-продукция (Кыргызстан)'
-      : 'Greenleaf Ош — Оригинальная эко-продукция от поставщика (Кыргызстан)';
+      ? 'Greenleaf Osh — Оштогу эко-товарлар | Самат соода борбору'
+      : 'Greenleaf Osh — эко-товары в Оше | ТЦ Самат';
   }, [language]);
 
   useEffect(() => {

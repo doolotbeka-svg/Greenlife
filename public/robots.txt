@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://greenleaf-osh-samat.kg/sitemap.xml
