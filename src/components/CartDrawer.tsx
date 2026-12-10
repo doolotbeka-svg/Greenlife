@@ -52,10 +52,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const appliedPromo = appliedPromoCode || null;
   const currentSubtotal = Math.max(0, totalRetail - promoDiscount);
 
-  const freeDeliveryThreshold = sellerSettings.freeDeliveryThreshold || 3000;
-  const freeDeliveryProgress = Math.min(100, Math.round((currentSubtotal / freeDeliveryThreshold) * 100));
-  const remainingForFreeDelivery = Math.max(0, freeDeliveryThreshold - currentSubtotal);
-
   const handleApplyPromo = (e: React.FormEvent) => {
     e.preventDefault();
     const promo = findPromo(promoCodes, promoCode);
@@ -116,26 +112,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             >
               <X className="w-5 h-5" />
             </button>
-          </div>
-
-          {/* Delivery progress */}
-          <div className="bg-[#F4F7F2] px-5 py-3 border-b border-[#E3E8DF]">
-            <div className="flex justify-between items-center text-xs mb-1.5">
-              <span className="text-[#3A4D40] font-medium">
-                {remainingForFreeDelivery === 0 ? (
-                  <span className="text-[#2D6A4F] font-bold">{t.cart.freeDeliveryActive}</span>
-                ) : (
-                  <span>{t.cart.freeDeliveryRemain} <strong className="font-mono">{formatPrice(remainingForFreeDelivery, currency)}</strong></span>
-                )}
-              </span>
-              <span className="text-[#5E7164] font-mono tabular-nums">{freeDeliveryProgress}%</span>
-            </div>
-            <div className="w-full bg-[#DDE6DA] h-1.5 rounded-full overflow-hidden">
-              <div 
-                className="bg-[#2D6A4F] h-full transition-all duration-300"
-                style={{ width: `${freeDeliveryProgress}%` }}
-              />
-            </div>
           </div>
 
           {/* Items list */}
