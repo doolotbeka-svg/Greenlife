@@ -455,6 +455,44 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
           </div>
         )}
 
+        {/* Confirmation dialog (e.g. deleting a product) */}
+        {confirmAction && (
+          <div
+            className="fixed inset-0 z-[60] bg-black/50 flex items-center justify-center p-4"
+            onClick={() => setConfirmAction(null)}
+          >
+            <div
+              role="alertdialog"
+              aria-modal="true"
+              className="bg-white rounded-2xl shadow-2xl border border-[#DCE4D8] max-w-sm w-full p-6 space-y-5"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <p className="text-sm text-[#1E2922] whitespace-pre-line">{confirmAction.message}</p>
+              <div className="flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setConfirmAction(null)}
+                  className="px-4 py-2 rounded-lg border border-[#CBD7C7] bg-white text-[#1B4332] text-xs font-semibold hover:bg-[#EEF4EC]"
+                >
+                  {L('Жокко чыгаруу', 'Отмена')}
+                </button>
+                <button
+                  type="button"
+                  autoFocus
+                  onClick={() => {
+                    const action = confirmAction;
+                    setConfirmAction(null);
+                    action.onConfirm();
+                  }}
+                  className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold"
+                >
+                  {L('Өчүрүү', 'Удалить')}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* PIN Security View */}
         {!isAuthenticated ? (
           <div className="p-8 sm:p-12 text-center max-w-md mx-auto my-auto space-y-6">
