@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kg.greenleafosh.app",
+      "sha256_cert_fingerprints": [
+        "08:FA:7F:BD:5C:86:1A:09:E2:AC:CC:51:29:0C:84:BB:BF:99:CA:C2:30:17:A4:BE:4E:F4:17:05:2A:E4:A7:40"
+      ]
+    }
+  }
+]
