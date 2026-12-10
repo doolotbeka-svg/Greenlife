@@ -137,7 +137,7 @@ export const AIChatBot: React.FC<AIChatBotProps> = ({ language, sellerSettings }
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 left-6 z-40 bg-[#1B4332] hover:bg-[#143427] text-white p-3.5 rounded-full shadow-2xl flex items-center gap-2.5 transition-all duration-300 hover:scale-105 border border-[#3E7056] group"
+          className="app-float fixed bottom-6 left-6 z-40 bg-[#1B4332] hover:bg-[#143427] text-white p-3.5 rounded-full shadow-2xl flex items-center gap-2.5 transition-all duration-300 hover:scale-105 border border-[#3E7056] group"
           aria-label={language === 'ky' ? 'ИИ Консультантты ачуу' : 'Открыть AI консультанта'}
         >
           <div className="relative">
@@ -152,7 +152,7 @@ export const AIChatBot: React.FC<AIChatBotProps> = ({ language, sellerSettings }
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-6 left-6 z-50 w-[92vw] max-w-[380px] sm:max-w-[420px] h-[520px] max-h-[85vh] bg-white rounded-2xl shadow-2xl border border-[#D5DFD1] flex flex-col overflow-hidden text-left animate-in slide-in-from-bottom-4 duration-300">
+        <div className="app-float fixed bottom-6 left-6 z-50 w-[92vw] max-w-[380px] sm:max-w-[420px] h-[520px] max-h-[85vh] bg-white rounded-2xl shadow-2xl border border-[#D5DFD1] flex flex-col overflow-hidden text-left animate-in slide-in-from-bottom-4 duration-300">
           {/* Header */}
           <div className="bg-[#1B4332] text-white p-4 flex items-center justify-between border-b border-[#2A5741]">
             <div className="flex items-center gap-2.5">
