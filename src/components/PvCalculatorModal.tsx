@@ -25,7 +25,7 @@ export const PvCalculatorModal: React.FC<PvCalculatorModalProps> = ({
   if (!isOpen) return null;
 
   // Greenleaf calculations:
-  // Concentrated products last 3-5 times longer than supermarket analogs + 50% wholesale discount
+  // Concentrated products last 3-5 times longer than supermarket analogs + 35% club discount
   const supermarketYearly = monthlyBudget * 12;
   const greenleafYearly = Math.round(supermarketYearly * 0.48);
   const yearlySavings = supermarketYearly - greenleafYearly;
@@ -157,7 +157,7 @@ export const PvCalculatorModal: React.FC<PvCalculatorModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-[#3C5243]">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#2D6A4F] shrink-0" />
-                <span>Пожизненная оптовая скидка 50%</span>
+                <span>Постоянная скидка 35%</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#2D6A4F] shrink-0" />
@@ -185,7 +185,7 @@ export const PvCalculatorModal: React.FC<PvCalculatorModalProps> = ({
               className="flex-1 py-3 px-4 bg-[#1B4332] hover:bg-[#143427] text-white text-xs font-semibold rounded-lg shadow-sm transition-colors flex items-center justify-center gap-2"
             >
               <Sparkles className="w-4 h-4 text-[#74C69D]" />
-              <span>Активировать клубные цены (-50%)</span>
+              <span>Активировать клубные цены (-35%)</span>
             </button>
 
             {franchiseProduct && (

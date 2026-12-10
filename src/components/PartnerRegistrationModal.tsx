@@ -125,7 +125,7 @@ export const PartnerRegistrationModal: React.FC<PartnerRegistrationModalProps> =
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-[#143427]">
-                    Скидка до 50% на всю жизнь
+                    Постоянная скидка 35%
                   </h4>
                   <p className="text-xs text-[#526659] mt-0.5">
                     Без обязательных ежемесячных закупок и подтверждения квалификации. Вы покупаете товары напрямую по оптовой цене завода.
@@ -197,7 +197,7 @@ export const PartnerRegistrationModal: React.FC<PartnerRegistrationModalProps> =
                 <CheckCircle className="w-8 h-8 text-[#2D6A4F] mx-auto" />
                 <h3 className="font-bold text-base">ID партнера успешно активирован!</h3>
                 <p className="text-xs text-[#476652]">
-                  Теперь каталог отображает оптовые цены со скидкой 50% и начислением баллов PV.
+                  Теперь каталог отображает цены со скидкой 35% и начислением баллов PV.
                 </p>
               </div>
             ) : (
@@ -231,7 +231,7 @@ export const PartnerRegistrationModal: React.FC<PartnerRegistrationModalProps> =
                     className="flex-1 py-3 bg-[#1B4332] hover:bg-[#143427] text-white text-xs font-semibold rounded-lg shadow-sm transition-colors flex items-center justify-center gap-2"
                   >
                     <UserCheck className="w-4 h-4" />
-                    <span>Активировать скидку 50%</span>
+                    <span>Активировать скидку 35%</span>
                   </button>
 
                   <button
