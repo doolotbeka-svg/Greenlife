@@ -190,7 +190,8 @@ export function createSiteRouter() {
         return;
       }
       const content = await loadContent();
-      const deliveryMethod = ['pickup', 'courier_osh', 'kg_delivery'].includes(o.deliveryMethod) ? o.deliveryMethod : 'pickup';
+      // The shop has no delivery: every order is picked up in the store
+      const deliveryMethod = 'pickup';
       const wantsOnline = o.paymentMethod === 'online';
       if (wantsOnline && !(await onlinePaymentAvailable(content))) {
         res.status(400).json({ error: 'online_payment_unavailable' });

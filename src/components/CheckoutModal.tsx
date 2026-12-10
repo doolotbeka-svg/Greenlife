@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, CheckCircle2, MapPin, Truck, MessageSquare, CreditCard, Wallet } from 'lucide-react';
+import { X, CheckCircle2, MapPin, MessageSquare, CreditCard, Wallet } from 'lucide-react';
 import { CartItem, Order, SellerSettings } from '../types/store';
 import { Language, Currency, TRANSLATIONS, formatPrice } from '../i18n/translations';
 import { useEscapeKey } from '../utils/useEscapeKey';
@@ -34,8 +34,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [phone, setPhone] = useState('+996 ');
   const [email, setEmail] = useState('');
   const [city, setCity] = useState(sellerSettings.sellerCity || (language === 'ky' ? 'Ош' : 'Ош'));
-  const [address, setAddress] = useState('');
-  const [deliveryMethod, setDeliveryMethod] = useState<'pickup' | 'courier_osh' | 'kg_delivery'>('pickup');
 
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
   const [errorMessage, setErrorMessage] = useState('');
@@ -54,19 +52,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const totalProfit = totalRetail - totalWholesale;
   const totalPv = Number(items.reduce((sum, i) => sum + i.product.pv * i.quantity, 0).toFixed(1));
 
-  // Delivery costs in Som (KGS), configured in the admin panel
-  const oshThreshold = sellerSettings.freeDeliveryThreshold ?? 3000;
-  const kgThreshold = sellerSettings.freeDeliveryKgThreshold ?? 5000;
-  const oshCost = totalRetail >= oshThreshold ? 0 : sellerSettings.deliveryOshCost ?? 150;
-  const kgCost = totalRetail >= kgThreshold ? 0 : sellerSettings.deliveryKgCost ?? 250;
-  let deliveryCost = 0;
-  if (deliveryMethod === 'courier_osh') {
-    deliveryCost = oshCost;
-  } else if (deliveryMethod === 'kg_delivery') {
-    deliveryCost = kgCost;
-  }
-
-  const finalTotal = Math.max(0, totalRetail - discount) + deliveryCost;
+  // The shop has no delivery: every order is picked up in the store
+  const finalTotal = Math.max(0, totalRetail - discount);
 
   const handleSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -92,10 +79,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       phone,
       email,
       city,
-      address: deliveryMethod === 'pickup' 
-        ? (language === 'ky' ? `Ош ш. дүкөндөн алып кетүү (${sellerSettings.sellerAddress || 'Кыргызстан, Ош ш.'})` : `Самовывоз из магазина в г. Ош (${sellerSettings.sellerAddress || 'г. Ош'})`)
-        : address,
-      deliveryMethod,
+      address: language === 'ky'
+        ? `Ош ш. дүкөндөн алып кетүү (${sellerSettings.sellerAddress || 'Кыргызстан, Ош ш.'})`
+        : `Самовывоз из магазина в г. Ош (${sellerSettings.sellerAddress || 'г. Ош'})`,
+      deliveryMethod: 'pickup',
       paymentMethod: payOnline && onlinePaymentAvailable ? 'online' : 'card_on_delivery',
       items: [...items],
       totalRetail: finalTotal,
@@ -104,7 +91,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       totalPv,
       promoCode: promoCode || undefined,
       discount,
-      deliveryCost,
+      deliveryCost: 0,
       status: 'new',
     };
 
@@ -125,8 +112,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const waConfirmUrl = confirmedOrder && cleanSellerPhone
     ? `https://wa.me/${cleanSellerPhone}?text=${encodeURIComponent(
         language === 'ky'
-          ? `Саламатсызбы! Мен Ош дүкөнүңүздөн #${confirmedOrder.id} буюртмасын тариздедим.\nАты-жөнү: ${confirmedOrder.customerName}\nТел: ${confirmedOrder.phone}\nДареги: ${confirmedOrder.city}, ${confirmedOrder.address}\nСуммасы: ${formatPrice(confirmedOrder.totalRetail, currency)}.\nТоварлар:\n${confirmedOrder.items.map((i) => `- ${i.product.name} (${i.quantity} даана)`).join('\n')}`
-          : `Здравствуйте! Заказ #${confirmedOrder.id} из магазина в г. Ош.\nИмя: ${confirmedOrder.customerName}\nТел: ${confirmedOrder.phone}\nАдрес: ${confirmedOrder.city}, ${confirmedOrder.address}\nСумма: ${formatPrice(confirmedOrder.totalRetail, currency)}.\nТовары:\n${confirmedOrder.items.map((i) => `- ${i.product.name} (${i.quantity} шт)`).join('\n')}`
+          ? `Саламатсызбы! Мен Ош дүкөнүңүздөн #${confirmedOrder.id} буюртмасын тариздедим.\nАты-жөнү: ${confirmedOrder.customerName}\nТел: ${confirmedOrder.phone}\nАлуу: ${confirmedOrder.address}\nСуммасы: ${formatPrice(confirmedOrder.totalRetail, currency)}.\nТоварлар:\n${confirmedOrder.items.map((i) => `- ${i.product.name} (${i.quantity} даана)`).join('\n')}`
+          : `Здравствуйте! Заказ #${confirmedOrder.id} из магазина в г. Ош.\nИмя: ${confirmedOrder.customerName}\nТел: ${confirmedOrder.phone}\nПолучение: ${confirmedOrder.address}\nСумма: ${formatPrice(confirmedOrder.totalRetail, currency)}.\nТовары:\n${confirmedOrder.items.map((i) => `- ${i.product.name} (${i.quantity} шт)`).join('\n')}`
       )}`
     : '';
 
@@ -202,11 +189,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <div className="flex justify-between">
                 <span className="text-[#64796B]">{t.checkout.method}</span>
                 <span className="font-medium text-[#143427]">
-                  {confirmedOrder.deliveryMethod === 'pickup'
-                    ? t.checkout.pickup
-                    : confirmedOrder.deliveryMethod === 'courier_osh'
-                    ? t.checkout.courierOsh
-                    : t.checkout.kyrgyzstanDelivery}
+                  {t.checkout.pickup}
                 </span>
               </div>
 
@@ -246,63 +229,19 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           </div>
         ) : (
           <form onSubmit={handleSubmitOrder} className="p-6 sm:p-8 space-y-5">
-            {/* Delivery Methods */}
+            {/* Pickup point: the shop has no delivery */}
             <div>
               <label className="block text-xs font-semibold text-[#183325] uppercase tracking-wider mb-2">
                 {t.checkout.step1}
               </label>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setDeliveryMethod('pickup')}
-                  className={`p-3 rounded-lg border text-left text-xs transition-all ${
-                    deliveryMethod === 'pickup'
-                      ? 'border-[#2D6A4F] bg-[#F1F7F2] text-[#143427] font-semibold'
-                      : 'border-[#D5DFD1] hover:bg-[#FAFBF9] text-[#4E6254]'
-                  }`}
-                >
-                  <div className="flex items-center gap-1.5 mb-1 text-[#2D6A4F]">
-                    <MapPin className="w-4 h-4" />
-                    <span>{t.checkout.pickup}</span>
-                  </div>
-                  <p className="text-[11px] text-[#697D70]">{t.checkout.deliveryFree}</p>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setDeliveryMethod('courier_osh')}
-                  className={`p-3 rounded-lg border text-left text-xs transition-all ${
-                    deliveryMethod === 'courier_osh'
-                      ? 'border-[#2D6A4F] bg-[#F1F7F2] text-[#143427] font-semibold'
-                      : 'border-[#D5DFD1] hover:bg-[#FAFBF9] text-[#4E6254]'
-                  }`}
-                >
-                  <div className="flex items-center gap-1.5 mb-1 text-[#2D6A4F]">
-                    <Truck className="w-4 h-4" />
-                    <span>{t.checkout.courierOsh}</span>
-                  </div>
-                  <p className="text-[11px] text-[#697D70]">
-                    {oshCost === 0 ? t.checkout.deliveryFree : formatPrice(oshCost, currency)}
-                  </p>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setDeliveryMethod('kg_delivery')}
-                  className={`p-3 rounded-lg border text-left text-xs transition-all ${
-                    deliveryMethod === 'kg_delivery'
-                      ? 'border-[#2D6A4F] bg-[#F1F7F2] text-[#143427] font-semibold'
-                      : 'border-[#D5DFD1] hover:bg-[#FAFBF9] text-[#4E6254]'
-                  }`}
-                >
-                  <div className="flex items-center gap-1.5 mb-1 text-[#2D6A4F]">
-                    <Truck className="w-4 h-4" />
-                    <span>{t.checkout.kyrgyzstanDelivery}</span>
-                  </div>
-                  <p className="text-[11px] text-[#697D70]">
-                    {kgCost === 0 ? t.checkout.deliveryFree : formatPrice(kgCost, currency)}
-                  </p>
-                </button>
+              <div className="p-3 rounded-lg border border-[#2D6A4F] bg-[#F1F7F2] text-xs text-[#143427]">
+                <div className="flex items-center gap-1.5 mb-1 text-[#2D6A4F] font-semibold">
+                  <MapPin className="w-4 h-4 shrink-0" />
+                  <span>{t.checkout.pickup}</span>
+                </div>
+                {sellerSettings.sellerAddress && (
+                  <p className="text-[11px] text-[#4E6254]">{sellerSettings.sellerAddress}</p>
+                )}
               </div>
             </div>
 
@@ -362,16 +301,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 />
               </div>
 
-              {deliveryMethod !== 'pickup' && (
-                <input
-                  type="text"
-                  required
-                  value={address}
-                  onChange={(e) => setAddress(e.target.value)}
-                  placeholder={t.checkout.addressPlaceholder}
-                  className="w-full px-3.5 py-2.5 text-xs bg-white border border-[#CBD7C7] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#2D6A4F]"
-                />
-              )}
             </div>
 
             {/* Payment method: Finik appears only when the shop has it set up */}
@@ -405,7 +334,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   >
                     <div className="flex items-center gap-1.5 mb-1 text-[#2D6A4F]">
                       <Wallet className="w-4 h-4" />
-                      <span>{language === 'ky' ? 'Алганда төлөө' : 'Оплата при получении'}</span>
+                      <span>{language === 'ky' ? 'Дүкөндө төлөө' : 'Оплата в магазине'}</span>
                     </div>
                     <p className="text-[11px] text-[#697D70]">
                       {language === 'ky' ? 'Накталай же карта менен' : 'Наличными или картой'}
@@ -427,12 +356,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   <span className="font-mono tabular-nums">-{formatPrice(discount, currency)}</span>
                 </div>
               )}
-              <div className="flex justify-between text-[#4D6254]">
-                <span>{language === 'ky' ? 'Жеткирүү:' : 'Доставка:'}</span>
-                <span className="font-mono tabular-nums">
-                  {deliveryCost === 0 ? t.checkout.deliveryFree : formatPrice(deliveryCost, currency)}
-                </span>
-              </div>
               <div className="flex justify-between text-base font-bold text-[#143427] pt-2 border-t border-[#DFE7DB]">
                 <span>{payOnline && onlinePaymentAvailable ? (language === 'ky' ? 'Онлайн төлөнө турган сумма:' : 'Итого к оплате онлайн:') : t.checkout.totalToPay}</span>
                 <span className="font-mono text-lg tabular-nums">{formatPrice(finalTotal, currency)}</span>

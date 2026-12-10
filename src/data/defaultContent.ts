@@ -5,7 +5,7 @@ export const DEFAULT_SELLER_SETTINGS: SellerSettings = {
   storeName: 'Greenleaf Osh',
   sellerName: 'Дөөлөтбек (Менеджер)',
   sellerCity: 'Ош шаары, Кыргызстан',
-  sellerAddress: 'Кыргызстан, Ош ш., Курманжан Датка көч.',
+  sellerAddress: 'Ош ш., Токсомбаева 1, Самат соода борбору, 2-кабат',
   whatsappPhone: '+996770123456',
   partnerId: 'KG-884920',
   globalMarkupPercent: 60,
@@ -32,7 +32,7 @@ export const DEFAULT_CONTENT: SiteContent = {
       image: IMAGES.hero,
       titleKy: 'Үй-бүлөңүз үчүн премиум эко-өнүмдөр',
       titleRu: 'Премиальная эко-продукция для всей семьи',
-      subtitleKy: 'Кыргызстан, Ош ш. · Түз жеткирүү',
+      subtitleKy: 'Кыргызстан, Ош ш. · Самат соода борбору',
       subtitleRu: 'Кыргызстан, г. Ош · Прямые поставки',
       link: '#catalog',
       enabled: true,
@@ -52,6 +52,9 @@ export const DEFAULT_CONTENT: SiteContent = {
 // their catalog before that still store it, so it is dropped when content loads.
 const isRemovedStarterKit = (product: Product) => product.id === 'gl-10' && product.category === 'franchise';
 
+// The shop has no delivery; the old default slide subtitle promised it
+const LEGACY_DELIVERY_SUBTITLE_KY = 'Кыргызстан, Ош ш. · Түз жеткирүү';
+
 export function normalizeContent(raw: Partial<SiteContent> | null | undefined): SiteContent {
   const c = raw || {};
   const settings = { ...DEFAULT_SELLER_SETTINGS, ...(c.settings || {}) };
@@ -59,7 +62,9 @@ export function normalizeContent(raw: Partial<SiteContent> | null | undefined): 
   return {
     settings,
     products: Array.isArray(c.products) ? c.products.filter((p) => !isRemovedStarterKit(p)) : DEFAULT_CONTENT.products,
-    slides: Array.isArray(c.slides) ? c.slides : DEFAULT_CONTENT.slides,
+    slides: Array.isArray(c.slides)
+      ? c.slides.map((s) => (s.subtitleKy === LEGACY_DELIVERY_SUBTITLE_KY ? { ...s, subtitleKy: 'Кыргызстан, Ош ш. · Самат соода борбору' } : s))
+      : DEFAULT_CONTENT.slides,
     promoCodes: Array.isArray(c.promoCodes) ? c.promoCodes : DEFAULT_CONTENT.promoCodes,
     announcement: { ...DEFAULT_CONTENT.announcement, ...(c.announcement || {}) },
     hero: { ...(c.hero || {}) },

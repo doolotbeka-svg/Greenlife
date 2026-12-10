@@ -45,7 +45,7 @@ export function createGeminiRouter() {
           return 'Carich деңиз балырларынан жасалган тиш пастасы (590 сом, 200 г) — фторсуз, зыяндуу химиясыз. Бүйлөнүн каноосун алгачкы күндөрдөн токтотот жана оозду 12 саат сергитет. Halal сертификаты бар!';
         }
         if (q.includes('жеткирүү') || q.includes('доставк') || q.includes('ош') || q.includes('адрес') || q.includes('кампа') || q.includes('дүкөн')) {
-          return 'Биздин дүкөн Кыргызстан, Ош шаары, Курманжан Датка көчөсүндө жайгашкан. Дүкөндөн өзүңүз алып кетүү — Акысыз! Ош шаары боюнча курьер — 150 сом (3000 сомдон жогору акысыз). Кыргызстандын бардык аймактарына такси/почта менен 1-2 күндө жетет.';
+          return 'Биздин дүкөн Ош шаарында: Самат соода борбору, Токсомбаева 1, 2-кабат. Иш убактысы 09:00–20:00. Жеткирүү кызматы жок — буюртманы дүкөндөн өзүңүз алып кетесиз.';
         }
         if (q.includes('35%') || q.includes('50%') || q.includes('оптом') || q.includes('арзан') || q.includes('франшиз') || q.includes('кейс') || q.includes('бизнес')) {
           return 'Greenleaf продукциясын туруктуу 35% арзандатуу менен алуу үчүн акысыз катталып, жеке ID номер аласыз. Адам чакыруу, сатуу же ай сайын план аткаруу талап кылынбайт. WhatsApp аркылуу «Арзандатуу каалайм» деп жазыңыз — катталуу шилтемесин жөнөтөбүз!';
@@ -65,7 +65,7 @@ export function createGeminiRouter() {
           return 'Морская зубная паста Carich (590 сом, 200 г) — на экстракте бурых водорослей без фтора и абразивов. Быстро снимает кровоточивость десен, надолго освежает дыхание. Имеет сертификат Halal!';
         }
         if (q.includes('доставк') || q.includes('ош') || q.includes('адрес') || q.includes('склад') || q.includes('магазин') || q.includes('где')) {
-          return 'Наш магазин расположен в Кыргызстане, г. Ош (ул. Курманжан Датка). Самовывоз из магазина — бесплатно. Курьер по г. Ош — 150 сом (от 3000 сом бесплатно). Быстрая отправка по всему Кыргызстану (Бишкек, Джалал-Абад и др.) за 1-2 дня.';
+          return 'Наш магазин находится в г. Ош: ТЦ Самат, Токсомбаева 1, 2 этаж. Работаем с 09:00 до 20:00. Доставки нет — заказ можно забрать в магазине.';
         }
         if (q.includes('35%') || q.includes('50%') || q.includes('опт') || q.includes('скидк') || q.includes('франшиз') || q.includes('бизнес')) {
           return 'Чтобы покупать продукцию Greenleaf с постоянной скидкой 35%, достаточно бесплатно зарегистрироваться и получить личный ID-номер. Приглашать людей, продавать или выполнять план не нужно. Напишите нам в WhatsApp «Хочу скидку» — пришлём ссылку для регистрации!';
@@ -80,12 +80,12 @@ export function createGeminiRouter() {
     }
 
     const systemInstruction = `
-You are the official smart AI assistant and consultant for the "Greenleaf Osh" eco-product warehouse store located in Osh, Kyrgyzstan (Кыргызстан, Ош шаары, ул. Курманжан Датка).
+You are the official smart AI assistant and consultant for the "Greenleaf Osh" eco-product store located in Osh, Kyrgyzstan (ТЦ Самат, Токсомбаева 1, 2 этаж).
 100% original products from Greenleaf Corporation factory (Suzhou).
 
 Store info:
-- Location: Osh city, Kyrgyzstan (ул. Курманжан Датка).
-- Pickup in Osh is Free (Акысыз). Courier in Osh: 150 KGS (Free >= 3000 KGS). Kyrgyzstan-wide: 250 KGS (Free >= 5000 KGS).
+- Location: Osh city, Kyrgyzstan, ТЦ Самат, Токсомбаева 1, 2nd floor. Open 09:00–20:00.
+- The store has NO delivery of any kind (no courier, no shipping). Orders are picked up in the store only. Never offer or promise delivery.
 - Products: Sealuxe Serum (4200 сом), Kardli Laundry (1250 сом), iLife Dish Gel (850 сом), Carich Toothpaste (590 сом), Carich Pads (690 сом), Nilrich Cordyceps (4800 сом).
 - Answer in Kyrgyz if user asks in Kyrgyz, or Russian if in Russian.
 - Keep responses friendly, helpful, and concise (2-4 paragraphs).

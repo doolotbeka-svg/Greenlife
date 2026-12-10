@@ -112,7 +112,7 @@ export const StoreLocationMap: React.FC<StoreLocationMapProps> = ({ sellerSettin
                       <div className="p-1 space-y-1.5 text-xs text-[#2A3F31] max-w-[220px]">
                         <p className="font-medium text-[#2D6A4F] flex items-start gap-1">
                           <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#1B4332]" />
-                          <span>{sellerSettings.sellerAddress || 'Кыргызстан, Ош ш., Курманжан Датка көч.'}</span>
+                          <span>{sellerSettings.sellerAddress || 'Ош ш., Токсомбаева 1, Самат соода борбору, 2-кабат'}</span>
                         </p>
                         <p className="text-[11px] text-[#55695C] flex items-center gap-1">
                           <Clock className="w-3 h-3 text-[#2D6A4F]" />
@@ -169,7 +169,7 @@ export const StoreLocationMap: React.FC<StoreLocationMapProps> = ({ sellerSettin
                 </h3>
                 <p className="text-xs text-[#4F6456] mt-1 flex items-start gap-1.5">
                   <MapPin className="w-4 h-4 text-[#2D6A4F] shrink-0 mt-0.5" />
-                  <span>{sellerSettings.sellerAddress || 'Кыргызстан, Ош ш., Курманжан Датка көчөсү'}</span>
+                  <span>{sellerSettings.sellerAddress || 'Ош ш., Токсомбаева 1, Самат соода борбору, 2-кабат'}</span>
                 </p>
               </div>
 
@@ -202,12 +202,12 @@ export const StoreLocationMap: React.FC<StoreLocationMapProps> = ({ sellerSettin
                   <Navigation className="w-4 h-4 text-[#2D6A4F] shrink-0 mt-0.5" />
                   <div>
                     <span className="font-semibold block text-[#143427]">
-                      {language === 'ky' ? 'Жеткирүү шарттары:' : 'Условия получения:'}
+                      {language === 'ky' ? 'Буюртманы алуу:' : 'Условия получения:'}
                     </span>
                     <span className="text-[11px]">
                       {language === 'ky'
-                        ? '• Дүкөндөн өзүңүз алып кетүү: Акысыз\n• Ош шаары: курьер 150 сом (3000 сомдон бекер)\n• Кыргызстан боюнча: 1-2 күн'
-                        : '• Самовывоз из магазина: Бесплатно\n• Курьер по г. Ош: 150 сом (от 3000 сом бесплатно)\n• Доставка по Кыргызстану: 1-2 дня'}
+                        ? '• Дүкөндөн өзүңүз алып кетесиз (Самат соода борбору, 2-кабат)\n• Буюртма даяр болгондо WhatsApp аркылуу кабарлайбыз'
+                        : '• Самовывоз из магазина (ТЦ Самат, 2 этаж)\n• Когда заказ будет готов, сообщим в WhatsApp'}
                     </span>
                   </div>
                 </div>
