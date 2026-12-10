@@ -30,7 +30,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
   const [stockOnly, setStockOnly] = useState(false);
   const [sortBy, setSortBy] = useState<'popular' | 'price_asc' | 'price_desc' | 'profit_desc'>('popular');
 
-  const categories: { id: ProductCategory; label: string }[] = [
+  const allCategories: { id: ProductCategory; label: string }[] = [
     { id: 'all', label: t.catalog.allCategories },
     { id: 'cosmetics', label: t.catalog.cosmetics },
     { id: 'home', label: t.catalog.home },
@@ -38,8 +38,10 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
     { id: 'health', label: t.catalog.health },
     { id: 'franchise', label: t.catalog.franchise },
   ];
+  // Only show tabs and brands that have at least one product
+  const categories = allCategories.filter((c) => c.id === 'all' || products.some((p) => p.category === c.id));
 
-  const brands: { id: string; label: string }[] = [
+  const allBrands: { id: string; label: string }[] = [
     { id: 'all', label: t.catalog.allBrands },
     { id: 'Sealuxe', label: 'Sealuxe' },
     { id: 'iLife', label: 'iLife' },
@@ -48,6 +50,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
     { id: 'Nilrich', label: 'Nilrich' },
     { id: 'Greenleaf Starter', label: 'Greenleaf' },
   ];
+  const brands = allBrands.filter((b) => b.id === 'all' || products.some((p) => p.brand === b.id));
 
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {

@@ -51,7 +51,6 @@ export const Footer: React.FC<FooterProps> = ({ sellerSettings, language }) => {
               <li><a href="#catalog" className="hover:text-white transition-colors">{t.catalog.home}</a></li>
               <li><a href="#catalog" className="hover:text-white transition-colors">{t.catalog.hygiene}</a></li>
               <li><a href="#catalog" className="hover:text-white transition-colors">{t.catalog.health}</a></li>
-              <li><a href="#catalog" className="hover:text-white transition-colors">{t.catalog.franchise}</a></li>
             </ul>
           </div>
 
