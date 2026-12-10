@@ -9,6 +9,7 @@ import { DEFAULT_CONTENT, normalizeContent } from './data/defaultContent';
 import { Language, Currency, TRANSLATIONS, formatPrice } from './i18n/translations';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { DiscountPromo } from './components/DiscountPromo';
 import { CatalogSection } from './components/CatalogSection';
 import { ProductModal } from './components/ProductModal';
 import { CartDrawer } from './components/CartDrawer';
@@ -492,6 +493,9 @@ export default function App() {
           language={language}
           currency={currency}
         />
+
+        {/* 35% discount promo */}
+        <DiscountPromo sellerSettings={sellerSettings} language={language} />
 
         {/* Catalog Grid */}
         <CatalogSection
