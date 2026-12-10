@@ -461,7 +461,10 @@ export default function App() {
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
           <div className="flex flex-wrap items-center gap-2 text-[#D8F3DC]">
             <span className="w-2 h-2 rounded-full bg-[#74C69D] animate-ping" />
-            <span className="font-semibold">{t.banner.distributor}</span>
+            <span className="font-semibold">
+              {t.banner.distributor.replace(/:\s*$/, '')}
+              <span className="hidden md:inline">:</span>
+            </span>
             <span className="text-[#B7E4C7] hidden md:inline">
               {t.banner.tagline}
             </span>

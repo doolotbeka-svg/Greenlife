@@ -71,7 +71,7 @@ export const DiscountPromo: React.FC<DiscountPromoProps> = ({ sellerSettings, la
         <div className="space-y-3">
           <p className="text-lg sm:text-2xl font-serif font-bold text-[#1B4332]">{t.kicker}</p>
           <div className="flex items-center justify-center gap-4">
-            <span className="text-7xl sm:text-8xl lg:text-9xl font-serif font-bold leading-none bg-gradient-to-b from-[#E9C46A] via-[#C9972B] to-[#9C6B12] bg-clip-text text-transparent drop-shadow-sm">
+            <span className="inline-block px-4 py-3 text-7xl sm:text-8xl lg:text-9xl font-serif font-bold leading-[1.15] bg-gradient-to-b from-[#E9C46A] via-[#C9972B] to-[#9C6B12] bg-clip-text text-transparent drop-shadow-sm">
               35%
             </span>
           </div>
